@@ -1,0 +1,22 @@
+{
+  "step_seconds": 1,
+  "round_seconds": 30,
+  "group_by": ["job"],
+  "metrics": {
+    "cpu": {
+      "query": "rate(process_cpu_seconds_total{job=\"worker\"}[5s])",
+      "unit": "percent",
+      "min_difference": 0.02
+    },
+    "latency": {
+      "query": "rate(worker_request_seconds_sum[5s]) / rate(worker_request_seconds_count[5s])",
+      "unit": "seconds",
+      "min_difference": 0.002
+    },
+    "load": {
+      "query": "worker_load",
+      "unit": "",
+      "min_difference": 0.05
+    }
+  }
+}

@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# 跑实验的输出
+outputs/
+# 评估用的公开数据，371 MB，按 docs/evaluation.md 里的命令下载
+data-local/
+# 只给自己看的学习材料
+学习/
+
+.DS_Store

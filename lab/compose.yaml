@@ -1,0 +1,23 @@
+# 6 个一样的服务 + 1 个 Prometheus。
+# 端口只开在 127.0.0.1，同一个 Wi-Fi 下的别人访问不到。
+name: metric-inspect-lab
+
+x-worker: &worker
+  # 官方镜像。没写成 python:3.12-alpine，是因为国内直连 Docker Hub 经常不通。
+  image: public.ecr.aws/docker/library/python:3.12-alpine
+  command: ["python", "/worker.py"]
+  volumes: ["./worker.py:/worker.py:ro"]
+  init: true
+
+services:
+  prometheus:
+    image: quay.io/prometheus/prometheus:v3.17.0
+    volumes: ["./prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["127.0.0.1:19090:9090"]
+
+  worker-1: { <<: *worker, ports: ["127.0.0.1:18001:8000"] }
+  worker-2: { <<: *worker, ports: ["127.0.0.1:18002:8000"] }
+  worker-3: { <<: *worker, ports: ["127.0.0.1:18003:8000"] }
+  worker-4: { <<: *worker, ports: ["127.0.0.1:18004:8000"] }
+  worker-5: { <<: *worker, ports: ["127.0.0.1:18005:8000"] }
+  worker-6: { <<: *worker, ports: ["127.0.0.1:18006:8000"] }
